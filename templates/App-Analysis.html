@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <title>App-Analysis</title>
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/fontawesome.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/templatemo-lugx-gaming.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/owl.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animate.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css" />
+</head>
+
+<body>
+
+  <div id="js-preloader" class="js-preloader">
+    <div class="preloader-inner"><span class="dot"></span><div class="dots"><span></span><span></span><span></span></div></div>
+  </div>
+
+  <header class="header-area header-sticky">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav class="main-nav">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo.png" alt="" style="width: 158px;">
+                        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="" style="width: 158px;">
+                    </a>
+                    <ul class="nav">
+                   <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+                   <li><a href="{{ url_for('recommendation') }}">Recommendation</a></li>
+                   <li><a href="{{ url_for('absa_analyzer') }}">ABSA Analyzer</a></li>
+                   <li><a href="{{ url_for('app_analysis') }}">App Analysis</a></li>
+                        </ul>
+                    <a class='menu-trigger'><span>Menu</span></a>
+                </nav>
+            </div>
+        </div>
+    </div>
+  </header>
+
+  <div class="page-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <h3>Investment Platform Analysis</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="single-product section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+          <div class="mt-3">
+            <div class="chart-container" style="position: relative; height:400px; width:100%">
+              <H2>Overall Sentiment</H2>
+              <canvas id="SentimentChart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 text-center">
+          <div class="mt-3">
+            <div class="chart-container" style="position: relative; height:400px; width:100%">
+              <H2>Sentiment by Aspect</H2>
+              <canvas id="aspectChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="single-product section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+          <div class="mt-3">
+            <div class="chart-container" style="position: relative; height:400px; width:100%">
+              <H2>Platform Leaderboard (Avg Score)</H2>
+              <canvas id="platformChart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 text-center">
+          <div class="mt-3">
+            <div class="chart-container" style="position: relative; height:400px; width:100%">
+              <H2>Aspect Strength Comparison</H2>
+              <canvas id="trendChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="single-product section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+          <div class="mt-3">
+            <div class="chart-container" style="position: relative; height:400px; width:100%">
+              <H2>User Rating Distribution</H2>
+              <canvas id="ratingChart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 text-center">
+          <div class="mt-3">
+            <div class="chart-container" style="position: relative; height:400px; width:100%">
+              <H2>Sentiment vs. Rating Consistency</H2>
+              <canvas id="consistencyChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="col-lg-12">
+        <p>Final Year Project 2026 by Muhammad Irsyad Iffwat Bin Azhar</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/isotope.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/owl-carousel.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/counter.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/custom.js') }}"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <script>
+    // === Chart 1 & 2: Overall & Aspect Sentiment ===
+    async function loadAbsaCharts() {
+      try {
+        const res = await fetch('/get_absa_charts');
+        const data = await res.json();
+
+        // Check for error in response
+        if (data.error) {
+            console.error("Error fetching ABSA charts:", data.error);
+            return; 
+        }
+
+        // --- CHART 1: Overall Sentiment (Added Neutral) ---
+    new Chart(document.getElementById('SentimentChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Positive', 'Neutral', 'Negative'], // <--- Added Label
+        datasets: [{
+          data: [
+             data.overall.Positive, 
+             data.overall.Neutral,  // <--- Added Data
+             data.overall.Negative
+          ],
+          backgroundColor: ['#4CAF50', '#9E9E9E', '#F44336'] // Green, Gray, Red
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    // --- CHART 2: Aspects Sentiment (Added Neutral Bar) ---
+    new Chart(document.getElementById('aspectChart'), {
+      type: 'bar',
+      data: {
+        labels: data.aspects,
+        datasets: [
+          { label: 'Positive', data: data.positive, backgroundColor: '#4CAF50' },
+          { label: 'Neutral', data: data.neutral, backgroundColor: '#9E9E9E' }, // <--- Added Dataset
+          { label: 'Negative', data: data.negative, backgroundColor: '#F44336' }
+        ]
+      },
+      options: {
+        responsive: true,
+        scales: { x: { stacked: true }, y: { stacked: true } }
+      }
+    });
+
+      } catch (err) { console.error(err); }
+    }
+
+    // === Chart 3: Platform Comparison ===
+    async function fetchPlatformDataAndRenderChart() {
+      try {
+        const response = await fetch('/get_platform_sentiment_data');
+        const apiData = await response.json();
+        if(apiData.error) return;
+
+        new Chart(document.getElementById('platformChart'), {
+          type: 'bar',
+          data: {
+            labels: apiData.labels,
+            datasets: [{
+              label: 'Sentiment Score (0-100)',
+              data: apiData.data,
+              backgroundColor: apiData.backgroundColor,
+              borderWidth: 1
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            scales: { x: { beginAtZero: true, max: 100 } },
+            plugins: { legend: { display: false } }
+          }
+        });
+      } catch (error) { console.error("Error chart 3:", error); }
+    }
+
+    // === Chart 4: Aspect vs Platform ===
+    async function fetchAspectPlatformComparison() {
+      try {
+        const response = await fetch('/get_aspect_platform_comparison_data');
+        const apiData = await response.json();
+        if(apiData.error) return;
+
+        new Chart(document.getElementById('trendChart'), {
+          type: 'radar',
+          data: {
+            labels: apiData.aspects,
+            datasets: apiData.datasets
+          },
+          options: {
+            responsive: true,
+            elements: { line: { borderWidth: 3 } },
+            scales: { r: { angleLines: { display: true }, suggestedMin: 0, suggestedMax: 100 } }
+          }
+        });
+      } catch (error) { console.error("Error chart 4:", error); }
+    }
+
+    // === Chart 5: Rating Distribution ===
+    async function fetchRatingDistribution() {
+      try {
+        const response = await fetch('/get_rating_distribution');
+        const apiData = await response.json();
+        if(apiData.error) return;
+
+        new Chart(document.getElementById('ratingChart'), {
+          type: 'bar',
+          data: {
+            labels: apiData.labels,
+            datasets: [{
+              label: 'Number of Reviews',
+              data: apiData.data,
+              backgroundColor: '#FFCE56',
+              borderRadius: 5
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true } },
+            plugins: { legend: { display: false } }
+          }
+        });
+      } catch (err) { console.error("Error Chart 5:", err); }
+    }
+
+    // === Chart 6: Sentiment vs Rating ===
+    async function fetchSentimentVsRating() {
+      try {
+        const response = await fetch('/get_sentiment_vs_rating');
+        const apiData = await response.json();
+        if(apiData.error) return;
+
+        new Chart(document.getElementById('consistencyChart'), {
+          type: 'bar',
+          data: {
+            labels: apiData.labels,
+            datasets: [
+              { label: 'Positive', data: apiData.positive, backgroundColor: '#4CAF50' },
+              { label: 'Negative', data: apiData.negative, backgroundColor: '#F44336' }
+            ]
+          },
+          options: {
+            responsive: true,
+            scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } }
+          }
+        });
+      } catch (err) { console.error("Error Chart 6:", err); }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAbsaCharts();
+      fetchPlatformDataAndRenderChart();
+      fetchAspectPlatformComparison();
+      fetchRatingDistribution();
+      fetchSentimentVsRating();
+    });
+  </script>
+
+</body>
+</html>

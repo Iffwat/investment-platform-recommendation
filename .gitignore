@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+venv/
+env/
+.env
+.flaskenv
+
+# Local/editor noise
+.vscode/
+.idea/
+tempCodeRunnerFile.py
+
+# Generated training artifacts and large local datasets
+checkpoints/
+acsa_model_output/
+multi_task_bert/
+integrated_datasets/
+data/ABSA_Data/
+data/CleanedData/
+data/RawData/
+*.log

@@ -1,0 +1,12 @@
+.venv/
+checkpoints/
+acsa_model_output/
+multi_task_bert/
+integrated_datasets/
+data/ABSA_Data/
+data/CleanedData/
+data/RawData/
+tempCodeRunnerFile.py
+__pycache__/
+*.py[cod]
+

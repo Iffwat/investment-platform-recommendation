@@ -1,0 +1,8 @@
+Flask>=3.0,<4
+gunicorn>=22,<24
+numpy>=1.26,<3
+pandas>=2.2,<3
+safetensors>=0.4,<1
+torch>=2.3,<3
+transformers>=4.41,<5
+

@@ -1,0 +1,141 @@
+{
+  "trust_security": {
+    "keywords": [
+      "trust", "security", "privacy", "account safety", "data protection",
+      "secure login", "authentication", "two-factor authentication", "2FA", "MFA",
+      "verification", "KYC", "transparency", "credibility", "reliability",
+      "legitimacy", "financial safety", "confidential", "protected",
+      "fraud prevention", "encryption", "secure transaction", "biometric",
+      "face id", "fingerprint", "regulation", "compliance", "SIPC", "FDIC",
+      "insurance", "audit", "cybersecurity", "breach", "scam", "phishing",
+      "hidden fees"
+    ],
+    "positive": [
+      "secure login", "account safety", "data protection", "privacy respected",
+      "trustworthy", "reliable platform", "transparent fees", "financially safe",
+      "secure transaction", "credible", "strong encryption", "peace of mind",
+      "regulated entity", "insured funds", "biometric login works great",
+      "safe environment", "verified successfully", "fraud protection"
+    ],
+    "negative": [
+      "privacy issue", "security concern", "data leak", "untrustworthy",
+      "suspicious transaction", "account hacked", "lack of transparency",
+      "weak authentication", "KYC delays", "fraud risk", "unauthorized access",
+      "identity theft concern", "security breach", "scam alert", "shady practices",
+      "funds missing", "login issues", "vulnerable", "hidden charges"
+    ]
+  },
+  "usability_interface": {
+    "keywords": [
+      "usability", "ease of use", "user-friendly", "intuitive", "simple",
+      "interface", "dashboard", "layout", "navigation", "menu", "screen design",
+      "clean design", "minimalist", "organized", "accessible", "gesture control",
+      "interactive", "touch friendly", "responsive", "well structured", "UI",
+      "UX", "dark mode", "font size", "buttons", "tabs", "search bar",
+      "customization", "onboarding", "walkthrough", "clutter",
+      "notification setting", "alert frequency", "push preference", "custom alert",
+      "notification tone", "popups"
+    ],
+    "positive": [
+      "easy to use", "user-friendly", "intuitive interface", "clean layout",
+      "simple navigation", "well-organized", "responsive design", "accessible",
+      "minimalist design", "smooth interaction", "modern look", "easy to find",
+      "customizable dashboard", "great dark mode", "seamless transition",
+      "beginner friendly", "visually appealing", "customizable reminders",
+      "non-intrusive alerts"
+    ],
+    "negative": [
+      "complicated interface", "hard to use", "confusing navigation", "cluttered layout",
+      "difficult to understand", "slow interaction", "non-intuitive", "poor design",
+      "unresponsive", "hard to find features", "outdated UI", "too many clicks",
+      "bloated app", "text too small", "messy dashboard", "steep learning curve",
+      "cannot turn off alerts", "spammy notifications", "intrusive popups"
+    ]
+  },
+  "performance": {
+    "keywords": [
+      "performance", "speed", "response time", "loading time", "reliability",
+      "crash", "bug", "error", "technical issue", "lag", "delay", "slow", "fast",
+      "stability", "smooth", "hang", "freeze", "fault", "problem", "glitch",
+      "latency", "uptime", "downtime", "sync", "refresh rate", "execution speed",
+      "connection", "battery drain", "overheating",
+      "maintenance", "bug fix", "system update", "software patch", "app update",
+      "notification delay", "alert lag", "real-time"
+    ],
+    "positive": [
+      "fast response", "quick loading", "stable app", "smooth performance",
+      "no crashes", "reliable", "efficient", "lightweight", "lag-free",
+      "high performance", "instant execution", "real-time updates", "zero latency",
+      "always up", "bug-free experience", "snappy", "issues fixed quickly",
+      "timely alerts", "instant notification"
+    ],
+    "negative": [
+      "app crash", "slow loading", "laggy", "unreliable", "buggy", "freeze",
+      "error message", "technical issue", "delay in response", "unstable",
+      "server down", "connection timeout", "failed to load", "glitchy",
+      "battery killer", "slow execution", "data sync error", "force close",
+      "maintenance downtime", "updates broke features", "late notifications",
+      "missing alert"
+    ]
+  },
+  "financial_features": {
+    "keywords": [
+      "portfolio", "portfolio tracking", "portfolio management", "transaction",
+      "deposit", "withdrawal", "fund transfer", "return", "ROI", "profit",
+      "gain/loss", "investment option", "stock", "ETF", "mutual fund", "crypto",
+      "market data", "watchlist", "investment tool", "auto-invest",
+      "dividend", "asset allocation", "trading feature", "investment goal",
+      "historical data", "fractional shares", "options trading", "margin",
+      "tax reporting", "DRIP", "recurring buy", "limit order", "stop loss",
+      "charting tools", "price alert", "volatility alert", "market reminder",
+      "fees", "commission", "spread", "transaction cost", "subscription",
+      "premium", "exchange rate", "pricing", "low fees"
+    ],
+    "positive": [
+      "portfolio tracking", "real-time updates", "auto-invest feature", "dividend tracking",
+      "investment insights", "ROI calculation", "diverse investment options", "watchlist",
+      "easy fund transfer", "accurate market data", "fractional investing",
+      "comprehensive charts", "smart rebalancing", "useful tax tools",
+      "instant deposits", "great variety of assets", "helpful price alerts",
+      "never miss a trade", "low commission", "competitive spreads", "fair pricing",
+      "worth the subscription"
+    ],
+    "negative": [
+      "wrong ROI", "delayed market data", "transaction failed", "missing investment option",
+      "confusing portfolio", "fund transfer issue", "limited investment options",
+      "inaccurate data", "slow transaction", "misleading info", "charting errors",
+      "no fractional shares", "limited order types", "withdrawal problems",
+      "missing tax forms", "deposit rejected", "alerts not working",
+      "high fees", "expensive commission", "high spread", "overpriced premium",
+      "nickel and diming"
+    ]
+  },
+  "user_experience": {
+    "keywords": [
+      "experience", "user experience", "UX", "satisfaction", "adoption", "engagement",
+      "continued usage", "retention", "behavior", "interaction", "preference",
+      "enjoyable", "frustration", "happy", "disappointed", "recommendation",
+      "gamification", "rewards", "fun", "stressful", "empowering", "seamless",
+      "frictionless", "learning curve", "loyalty",
+      "customer support", "service quality", "helpdesk", "chat support", "response time",
+      "support ticket", "live agent", "bot", "value for money", "worth",
+      "affordable", "cost-effective", "benefit"
+    ],
+    "positive": [
+      "pleasant experience", "smooth experience", "satisfied", "happy with app",
+      "engaging", "easy to learn", "comfortable to use", "enjoyable", "confidence in app",
+      "likely to recommend", "fun to use", "makes investing easy", "great rewards program",
+      "addictive in a good way", "empowering financial control",
+      "quick support", "helpful customer service", "friendly support",
+      "great community support", "worth the money", "high value", "practical"
+    ],
+    "negative": [
+      "frustrating", "annoying", "difficult to use", "confusing", "unpleasant experience",
+      "disappointed", "stressful to navigate", "poor interaction", "hard to adopt",
+      "would not recommend", "overwhelming", "boring", "steep learning curve",
+      "felt lost", "regret using",
+      "slow support response", "unhelpful staff", "rude support", "stuck with chatbot",
+      "waste of time", "not worth it", "too expensive"
+    ]
+  }
+}
